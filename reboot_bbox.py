@@ -7,11 +7,8 @@ import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # --- CONFIGURATION ---
-# Tu peux soit définir la variable d'environnement BBOX_PASSWORD,
-# soit remplacer "TON_MOT_DE_PASSE_ADMIN" directement ici.
-PASSWORD = os.environ.get("BBOX_PASSWORD", "TON_MOT_DE_PASSE_ADMIN")
+PASSWORD = os.environ.get("BBOX_PASSWORD", "Brezzo13@13")
 
-# Adresses possibles de la Bbox (testées dans l'ordre)
 URLS = [
     "https://mabbox.bytel.fr",
     "https://192.168.1.254",
@@ -21,7 +18,6 @@ URLS = [
 
 
 def try_login(session: requests.Session, base_url: str, password: str):
-    """Tente de se connecter à la Bbox via plusieurs formats supportés selon le firmware."""
     login_url = f"{base_url}/api/v1/login"
     payloads = [
         {"password": password},
@@ -44,7 +40,6 @@ def try_login(session: requests.Session, base_url: str, password: str):
 
 
 def extract_btoken(session: requests.Session, base_url: str):
-    """Récupère le btoken nécessaire pour valider l'action de redémarrage."""
     token_url = f"{base_url}/api/v1/device/token"
     try:
         res_token = session.get(token_url, timeout=8)
@@ -77,10 +72,6 @@ def extract_btoken(session: requests.Session, base_url: str):
 
 
 def reboot_bbox():
-    if not PASSWORD or PASSWORD == "TON_MOT_DE_PASSE_ADMIN":
-        print("⚠️ Renseigne ton mot de passe admin dans PASSWORD ou via BBOX_PASSWORD.")
-        sys.exit(1)
-
     session = requests.Session()
     session.verify = False
     session.headers.update({"User-Agent": "Mozilla/5.0"})
