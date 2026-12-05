@@ -7,7 +7,7 @@ import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # --- CONFIGURATION ---
-PASSWORD = os.environ.get("BBOX_PASSWORD", "Brezzo13@13")
+PASSWORD = os.environ.get("BBOX_PASSWORD", "PASSWORD")
 
 URLS = [
     "https://mabbox.bytel.fr",
